@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>쓰담쓰담</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 로그인 페이지 -->
+  <section id="login-page" class="page-section">
+    <div class="login-bg">
+      <div class="login-card">
+        <div class="login-logo">✏️</div>
+        <h1 class="login-title">쓰담쓰담</h1>
+        <p class="login-subtitle">손글씨로 시작하는 우리 아이 습관 관리</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-id">아이디</label>
+            <input type="text" id="login-id" placeholder="아이디를 입력하세요" autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="login-pw">비밀번호</label>
+            <input type="password" id="login-pw" placeholder="비밀번호를 입력하세요" autocomplete="current-password">
+          </div>
+          <div id="login-error" class="login-error"></div>
+          <button type="submit" class="btn btn-primary btn-full">로그인</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 앱 쉘 -->
+  <section id="app-shell" class="page-section" style="display:none;">
+    <!-- 헤더 -->
+    <header class="app-header">
+      <div class="header-left" onclick="navigateTo('home')">
+        <span class="header-logo">✏️</span>
+        <span class="header-title">쓰담쓰담</span>
+      </div>
+      <div class="header-right">
+        <div class="child-selector" id="child-selector">
+          <button class="child-selector-btn" id="child-selector-btn">
+            <span id="selected-child-name">정이든</span>
+            <span class="dropdown-arrow">▾</span>
+          </button>
+          <div class="dropdown-menu" id="child-dropdown" style="display:none;">
+            <div class="dropdown-item" data-child="iden">
+              <span class="child-avatar">이</span>
+              <span>정이든</span>
+            </div>
+            <div class="dropdown-item" data-child="irum">
+              <span class="child-avatar">이</span>
+              <span>정이룸</span>
+            </div>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-item" data-child="all">
+              <span class="child-avatar view-all-icon">👀</span>
+              <span>모두 보기</span>
+            </div>
+          </div>
+        </div>
+        <button class="header-icon-btn" onclick="navigateTo('settings')">⚙️</button>
+      </div>
+    </header>
+
+    <!-- 페이지 컨테이너 -->
+    <main class="app-content">
+      <!-- 홈 -->
+      <div id="page-home" class="page" style="display:none;"></div>
+      <!-- 체크리스트 -->
+      <div id="page-checklist" class="page" style="display:none;"></div>
+      <!-- 캘린더 -->
+      <div id="page-calendar" class="page" style="display:none;"></div>
+      <!-- 통계 -->
+      <div id="page-stats" class="page" style="display:none;"></div>
+      <!-- 설정 -->
+      <div id="page-settings" class="page" style="display:none;"></div>
+    </main>
+
+    <!-- 하단 네비게이션 -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">홈</span>
+      </button>
+      <button class="nav-item" data-page="checklist">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">할일</span>
+      </button>
+      <button class="nav-item" data-page="calendar">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">캘린더</span>
+      </button>
+      <button class="nav-item" data-page="stats">
+        <span class="nav-icon">🏆</span>
+        <span class="nav-label">성취</span>
+      </button>
+    </nav>
+  </section>
+
+  <script src="js/utils.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages/login.js"></script>
+  <script src="js/pages/home.js"></script>
+  <script src="js/pages/checklist.js"></script>
+  <script src="js/pages/calendar.js"></script>
+  <script src="js/pages/stats.js"></script>
+  <script src="js/pages/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
